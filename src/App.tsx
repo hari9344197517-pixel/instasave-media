@@ -15,6 +15,9 @@ import { CheckCircle2 } from 'lucide-react';
 const LandingPageContent = lazy(() =>
   import('./components/LandingPageContent').then((m) => ({ default: m.LandingPageContent }))
 );
+const GuidePages = lazy(() =>
+  import('./components/GuidePages').then((m) => ({ default: m.GuidePages }))
+);
 const PolicyPages = lazy(() =>
   import('./components/PolicyPages').then((m) => ({ default: m.PolicyPages }))
 );
@@ -40,6 +43,16 @@ const MainContent: React.FC = () => {
     currentPage === 'reels-downloader' ||
     currentPage === 'video-downloader' ||
     currentPage === 'photo-downloader';
+
+  const isGuidePage =
+    currentPage === 'reels-guide' ||
+    currentPage === 'photo-post-guide' ||
+    currentPage === 'stories-guide' ||
+    currentPage === 'highlights-guide' ||
+    currentPage === 'profile-photo-guide' ||
+    currentPage === 'copyright-guide' ||
+    currentPage === 'troubleshooting' ||
+    currentPage === 'faq';
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -101,6 +114,10 @@ const MainContent: React.FC = () => {
             {/* AdSense Slot above footer */}
             <AdSenseSlot slotId="ad-slot-footer-lead" className="mt-8 mb-4" />
           </>
+        ) : isGuidePage ? (
+          <Suspense fallback={null}>
+            <GuidePages />
+          </Suspense>
         ) : (
           <Suspense fallback={null}>
             <PolicyPages />

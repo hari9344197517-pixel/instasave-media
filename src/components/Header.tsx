@@ -12,10 +12,11 @@ import {
   Video,
   Film,
   Clock,
-  Bookmark,
   Image as ImageIcon,
   Music,
-  User,
+  BookOpen,
+  Wrench,
+  Scale,
   Check,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -146,7 +147,7 @@ export const Header: React.FC = () => {
             </button>
 
             {toolsOpen && (
-              <div className="absolute left-0 mt-2 w-56 rounded-xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute left-0 mt-2 w-60 rounded-xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <a
                   href="/instagram-reels-downloader"
                   onClick={(e) => {
@@ -182,6 +183,46 @@ export const Header: React.FC = () => {
                   <Music className="w-4 h-4 text-emerald-500" />
                   <span>{t.navAudio}</span>
                 </a>
+                <div className="my-1.5 border-t border-slate-100 dark:border-slate-700" />
+                <div className="px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Guides &amp; Support
+                </div>
+                <a
+                  href="/instagram-reels-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setToolsOpen(false);
+                    navigateTo('reels-guide');
+                  }}
+                  className="flex items-center gap-3 w-full px-4 py-2 text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 text-indigo-500" />
+                  <span>Reels &amp; Media Guides</span>
+                </a>
+                <a
+                  href="/troubleshooting"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setToolsOpen(false);
+                    navigateTo('troubleshooting');
+                  }}
+                  className="flex items-center gap-3 w-full px-4 py-2 text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
+                >
+                  <Wrench className="w-4 h-4 text-amber-500" />
+                  <span>Troubleshooting Guide</span>
+                </a>
+                <a
+                  href="/copyright-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setToolsOpen(false);
+                    navigateTo('copyright-guide');
+                  }}
+                  className="flex items-center gap-3 w-full px-4 py-2 text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
+                >
+                  <Scale className="w-4 h-4 text-emerald-500" />
+                  <span>Copyright &amp; Responsible Use</span>
+                </a>
               </div>
             )}
           </div>
@@ -197,10 +238,10 @@ export const Header: React.FC = () => {
             {t.navHowItWorks}
           </a>
           <a
-            href="/#faq"
+            href="/faq"
             onClick={(e) => {
               e.preventDefault();
-              navigateTo('home', '#faq');
+              navigateTo('faq');
             }}
             className="px-3.5 py-2 rounded-lg hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
           >
@@ -378,6 +419,58 @@ export const Header: React.FC = () => {
             </a>
           </div>
 
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
+              Guides &amp; Compliance
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href="/instagram-reels-guide"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  navigateTo('reels-guide');
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-pink-500"
+              >
+                Reels &amp; Media Guides
+              </a>
+              <a
+                href="/troubleshooting"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  navigateTo('troubleshooting');
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-pink-500"
+              >
+                Troubleshooting
+              </a>
+              <a
+                href="/copyright-guide"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  navigateTo('copyright-guide');
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-pink-500"
+              >
+                Copyright Guide
+              </a>
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  navigateTo('about');
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-pink-500"
+              >
+                About Us
+              </a>
+            </div>
+          </div>
+
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-around text-xs font-medium text-slate-600 dark:text-slate-400">
             <a
               href="/#how-it-works"
@@ -391,11 +484,11 @@ export const Header: React.FC = () => {
               {t.navHowItWorks}
             </a>
             <a
-              href="/#faq"
+              href="/faq"
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
-                navigateTo('home', '#faq');
+                navigateTo('faq');
               }}
               className="hover:text-pink-500 py-1"
             >

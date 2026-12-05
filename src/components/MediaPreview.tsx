@@ -63,7 +63,7 @@ export const MediaPreview: React.FC<MediaPreviewProps> = ({ data, onReset, onOpe
     type: 'audio',
     url: currentItem?.url || '',
     thumbnail: currentItem?.thumbnail || '',
-    quality: 'Original Audio (MP3 320kbps)',
+    quality: 'Original Audio Stream (MP3)',
     downloadFilename: (currentItem?.downloadFilename || 'instasave_media.mp4').replace(/\.mp4$/i, '') + '_audio.mp3',
   };
 
@@ -532,7 +532,7 @@ export const MediaPreview: React.FC<MediaPreviewProps> = ({ data, onReset, onOpe
                 {data.title || 'Original Reel Audio Track'}
               </h3>
               <p className="text-xs text-blue-300 mb-5 font-mono">
-                High-Bitrate 320 kbps MP3 • Clear Studio Quality
+                Original Available Public Audio Stream • MP3
               </p>
 
               {/* Native Audio Player */}
@@ -555,7 +555,7 @@ export const MediaPreview: React.FC<MediaPreviewProps> = ({ data, onReset, onOpe
               >
                 <Download className="w-6 h-6 stroke-[2.5]" />
                 <span>
-                  {downloadingId === currentItem.id ? 'Starting Download...' : 'Download Audio (320kbps MP3)'}
+                  {downloadingId === currentItem.id ? 'Starting Download...' : 'Download Audio (MP3)'}
                 </span>
               </button>
             </div>

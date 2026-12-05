@@ -236,19 +236,19 @@ export const PolicyPages: React.FC = () => {
                 4. Analytics Services Actually Used
               </h2>
               <p>
-                At this time, InstaSave Media does <strong>not</strong> run Google Analytics, Meta Pixel, session-recording tools, or third-party behavioral tracking scripts. Should we adopt privacy-respecting analytics in the future, such scripts will remain blocked unless Analytics Cookies are enabled in your consent preferences.
+                At this time, InstaSaveMedia does <strong>not</strong> run Google Analytics, Meta Pixel, or third-party session-recording tools. Should we adopt privacy-respecting analytics in the future, this Privacy Policy will be updated accordingly.
               </p>
 
               <h2 className="text-lg font-bold text-slate-900 dark:text-white pt-2">
-                5. Google Advertising and Cookie Disclosures
+                5. Advertising Scripts and Google AdSense Disclosures
               </h2>
               <p>
-                InstaSave Media does not currently inject live advertising scripts prior to consent or AdSense approval. If Google AdSense is enabled on this website in the future:
+                To keep InstaSaveMedia free to access, this website includes Google AdSense verification/publisher code (<span className="font-mono text-xs">pagead2.googlesyndication.com</span>) and Monetag in-page / service-worker advertising integration (<span className="font-mono text-xs">nap5k.com</span> and <span className="font-mono text-xs">/sw.js</span>). Additional optional ad containers remain hidden unless configured and enabled. Where Google AdSense or advertising partners serve ads:
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li>Third-party vendors, including Google, may use cookies (such as the DoubleClick/DART cookie or modern equivalents) to serve ads based on your prior visits to this website or other websites.</li>
-                <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the Internet.</li>
-                <li>Users may opt out of personalized advertising by visiting{' '}
+                <li>Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on your prior visits to this website or other websites on the Internet.</li>
+                <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites.</li>
+                <li>You may opt out of personalized Google advertising by visiting{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"
@@ -265,20 +265,21 @@ export const PolicyPages: React.FC = () => {
                     className="text-pink-600 dark:text-pink-400 underline"
                   >
                     www.aboutads.info
-                  </a>, or by rejecting Advertising Cookies in our Cookie Settings.
+                  </a>, or manage your browser preferences in our Cookie Settings panel and your browser&apos;s site storage/service-worker controls.
                 </li>
-                <li>Before serving Google ads to visitors in the European Economic Area (EEA), the UK, or Switzerland, a Google-certified Consent Management Platform (CMP) will be deployed in compliance with Google&apos;s EU User Consent Policy.</li>
+                <li>Where required under Google&apos;s EU User Consent Policy for visitors in the EEA, the UK, or Switzerland, a Google-certified Consent Management Platform (CMP) is required before serving personalized Google ads.</li>
               </ul>
 
               <h2 className="text-lg font-bold text-slate-900 dark:text-white pt-2">
                 6. Third-Party Services
               </h2>
               <p>
-                To deliver functionality safely, the Service interacts with limited external providers strictly when triggered by your action:
+                To deliver functionality safely, the Service interacts with limited external providers:
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li><strong>Vercel:</strong> Cloud hosting and serverless execution of web assets and API routes.</li>
                 <li><strong>Google Fonts:</strong> Delivers typography stylesheets (<span className="font-mono text-xs">Plus Jakarta Sans</span> and <span className="font-mono text-xs">JetBrains Mono</span>).</li>
+                <li><strong>Google AdSense &amp; Monetag:</strong> Advertising verification and delivery scripts included on the site as disclosed in Section 5.</li>
                 <li><strong>Public Media CDNs &amp; Resolution Services:</strong> Resolves publicly accessible Instagram post metadata and streams authorized files without storing copies on our infrastructure.</li>
                 <li><strong>QR Code Generation (<span className="font-mono text-xs">api.qrserver.com</span>):</strong> Invoked only if you explicitly click the &quot;Mobile QR&quot; button to transfer a link to your phone.</li>
                 <li><strong>WhatsApp Support:</strong> Opened only when you explicitly click a WhatsApp support link on the Contact page.</li>
@@ -657,7 +658,7 @@ export const PolicyPages: React.FC = () => {
                 <span>About Platform</span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                About InstaSave Media
+                About InstaSaveMedia
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
                 Independent Web Media Utility • <span className="font-mono">https://instasavemedia.com</span>
@@ -665,28 +666,60 @@ export const PolicyPages: React.FC = () => {
             </header>
 
             <section className="space-y-4 text-sm leading-relaxed">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                Website Purpose
+              </h2>
               <p>
-                InstaSave Media is a web-based utility designed to help creators, educators, and everyday users preview and archive their own or authorized public Instagram media (videos, reels, stories, photos, and audio) safely across desktop and mobile browsers without installing invasive browser extensions or third-party apps.
+                InstaSaveMedia is an independent web utility built to help creators, digital marketers, educators, and everyday users preview and save authorized local copies of publicly accessible Instagram media directly through a standard web browser—without installing browser extensions, unknown desktop apps, or entering Instagram login credentials.
+              </p>
+
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white pt-1">
+                Available Tools &amp; Transparent Scope
+              </h2>
+              <p>
+                The active interface provides browser tools for publicly accessible <strong>Instagram Videos</strong>, <strong>Reels</strong>, <strong>active Stories</strong>, <strong>Photos &amp; Carousels</strong>, and <strong>Audio</strong> extracted from public Reels, alongside dedicated educational guides on{' '}
+                <a
+                  href="/instagram-highlights-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('highlights-guide');
+                  }}
+                  className="text-pink-600 dark:text-pink-400 underline font-semibold"
+                >
+                  Highlights
+                </a>{' '}
+                and{' '}
+                <a
+                  href="/instagram-profile-photo-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('profile-photo-guide');
+                  }}
+                  className="text-pink-600 dark:text-pink-400 underline font-semibold"
+                >
+                  Profile Photos
+                </a>{' '}
+                explaining why dedicated bulk or profile-avatar extractors are intentionally omitted.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-2">
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5">
                   <Lock className="w-5 h-5 text-violet-500" />
-                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">No Login Required</h2>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">No Login Required</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Never asks for your Instagram password or account credentials, keeping your account protected.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5">
                   <Shield className="w-5 h-5 text-emerald-500" />
-                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">Public Media Only</h2>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Public Media Only</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Strictly respects account privacy settings and never accesses private profiles or bypasses login barriers.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5">
                   <Globe className="w-5 h-5 text-pink-500" />
-                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">Zero Server Archive</h2>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Zero Server Archive</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Links are processed ephemerally in memory and streamed directly without storing user media on our servers.
                   </p>
@@ -694,10 +727,21 @@ export const PolicyPages: React.FC = () => {
               </div>
 
               <h2 className="text-lg font-bold text-slate-900 dark:text-white pt-2">
-                Independence &amp; Copyright Commitment
+                Independent Third-Party Status &amp; Responsible-Use Commitment
               </h2>
               <p>
-                InstaSave Media is independently operated and has no affiliation with Meta Platforms, Inc. or Instagram. We actively encourage responsible archiving and remind visitors that public visibility does not equal a copyright waiver—please respect creators and use our{' '}
+                InstaSaveMedia is independently operated and has <strong>no affiliation, partnership, or endorsement</strong> from Meta Platforms, Inc. or Instagram. We promote responsible archiving and remind visitors that public visibility does not remove copyright protection—you should only download content you own or hold permission from the rights holder to save. Read our{' '}
+                <a
+                  href="/copyright-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('copyright-guide');
+                  }}
+                  className="text-pink-600 dark:text-pink-400 underline font-semibold"
+                >
+                  Copyright &amp; Responsible Downloading Guide
+                </a>{' '}
+                and{' '}
                 <a
                   href="/dmca"
                   onClick={(e) => {
@@ -707,8 +751,38 @@ export const PolicyPages: React.FC = () => {
                   className="text-pink-600 dark:text-pink-400 underline font-semibold"
                 >
                   DMCA &amp; Copyright Policy
+                </a>
+                .
+              </p>
+
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white pt-2">
+                How to Contact InstaSaveMedia
+              </h2>
+              <p>
+                For general questions, bug reports, privacy inquiries, or copyright removal notices, visit our{' '}
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('contact');
+                  }}
+                  className="text-pink-600 dark:text-pink-400 underline font-semibold"
+                >
+                  Contact Support
                 </a>{' '}
-                for any removal request.
+                page or email{' '}
+                <a href="mailto:support@instasavemedia.com" className="font-mono text-pink-600 dark:text-pink-400 underline">
+                  support@instasavemedia.com
+                </a>{' '}
+                (general support),{' '}
+                <a href="mailto:privacy@instasavemedia.com" className="font-mono text-pink-600 dark:text-pink-400 underline">
+                  privacy@instasavemedia.com
+                </a>{' '}
+                (privacy requests), or{' '}
+                <a href="mailto:dmca@instasavemedia.com" className="font-mono text-pink-600 dark:text-pink-400 underline">
+                  dmca@instasavemedia.com
+                </a>{' '}
+                (copyright inquiries).
               </p>
             </section>
           </>

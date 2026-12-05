@@ -187,13 +187,13 @@ export const CookieConsent: React.FC = () => {
                   </button>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Used only if Google AdSense or authorized advertising partners are activated to serve relevant ads and limit ad frequency. No Google AdSense scripts are loaded unless enabled and consented.
+                  Governs optional display ad containers in the interface. Note that Google AdSense verification and Monetag scripts are included in the page header as disclosed in our Privacy Policy, and you can also manage Google ad personalization via Google Ads Settings.
                 </p>
               </div>
 
               {/* Honest CMP Note */}
               <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
-                <strong>Compliance Disclosure:</strong> This preference manager records local consent in your browser and is not a Google-certified IAB TCF CMP. Prior to serving Google AdSense ads to visitors in the EEA, UK, or Switzerland, a Google-certified CMP will be deployed as required by Google policy.
+                <strong>Compliance Disclosure:</strong> This preference manager records local consent in your browser and is not a Google-certified IAB TCF CMP. Prior to serving personalized Google AdSense ads to visitors in the EEA, the UK, or Switzerland, a Google-certified CMP is required under Google policy.
               </div>
             </div>
 

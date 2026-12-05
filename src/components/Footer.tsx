@@ -14,9 +14,9 @@ export const Footer: React.FC = () => {
   return (
     <footer className="w-full border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md pt-12 pb-10 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 via-pink-500 to-indigo-600 flex items-center justify-center shadow-md shadow-pink-500/20">
                 <Download className="w-5 h-5 text-white" />
@@ -103,7 +103,76 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 2: Resources & Quick Links */}
+          {/* Column 2: User Guides */}
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
+              User Guides
+            </h2>
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              <li>
+                <a
+                  href="/instagram-reels-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('reels-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Reels Saving Guide
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/instagram-photo-post-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('photo-post-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Photo &amp; Post Guide
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/instagram-stories-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('stories-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Stories Guide
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/instagram-highlights-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('highlights-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Highlights Scope
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/instagram-profile-photo-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('profile-photo-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Profile Photo Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Resources & Quick Links */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
               Resources
@@ -123,10 +192,34 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/#faq"
+                  href="/troubleshooting"
                   onClick={(e) => {
                     e.preventDefault();
-                    navigateTo('home', '#faq');
+                    navigateTo('troubleshooting');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Troubleshooting Guide
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/copyright-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('copyright-guide');
+                  }}
+                  className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+                >
+                  Copyright &amp; Ethics
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/faq"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('faq');
                   }}
                   className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
                 >

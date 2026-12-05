@@ -16,6 +16,14 @@ const ROUTE_PATHS: Record<Exclude<PageRoute, 'not-found'>, string> = {
   'reels-downloader': '/instagram-reels-downloader',
   'video-downloader': '/instagram-video-downloader',
   'photo-downloader': '/instagram-photo-downloader',
+  'reels-guide': '/instagram-reels-guide',
+  'photo-post-guide': '/instagram-photo-post-guide',
+  'stories-guide': '/instagram-stories-guide',
+  'highlights-guide': '/instagram-highlights-guide',
+  'profile-photo-guide': '/instagram-profile-photo-guide',
+  'copyright-guide': '/copyright-guide',
+  troubleshooting: '/troubleshooting',
+  faq: '/faq',
   about: '/about',
   contact: '/contact',
   privacy: '/privacy-policy',
@@ -44,10 +52,50 @@ const PAGE_META: Record<PageRoute, { title: string; description: string; robots?
     description:
       'Download publicly accessible Instagram photos, feed posts, and carousel slides you own or hold permission to save with InstaSaveMedia.',
   },
-  about: {
-    title: 'About InstaSaveMedia | Safety, Privacy & Purpose',
+  'reels-guide': {
+    title: 'Instagram Reels Saving Guide – Steps, Limits & Tips | InstaSaveMedia',
     description:
-      'Learn how InstaSaveMedia supports lawful, owner-authorized public Instagram Reels, Post, Video, Photo, and Audio downloads with strong security controls.',
+      'Step-by-step guide to saving authorized public Instagram Reels in MP4 format, supported formats, audio rights, technical limits, and troubleshooting.',
+  },
+  'photo-post-guide': {
+    title: 'Instagram Photo and Post Guide – Carousel & JPEG Tips | InstaSaveMedia',
+    description:
+      'Learn how to preview and save authorized public Instagram feed posts and multi-image carousels in original JPEG quality while respecting creator rights.',
+  },
+  'stories-guide': {
+    title: 'Instagram Stories Guide – Preserving Authorized Public Stories | InstaSaveMedia',
+    description:
+      'Understand how to preserve your own or authorized public Instagram Stories during the 24-hour window, plus privacy and access limitations.',
+  },
+  'highlights-guide': {
+    title: 'Instagram Highlights Guide – Scope, Access & Limitations | InstaSaveMedia',
+    description:
+      'Detailed guide to Instagram Highlights, what InstaSaveMedia currently supports, technical limitations, and permissions required before saving content.',
+  },
+  'profile-photo-guide': {
+    title: 'Instagram Profile Photo Guide – Privacy, Scope & Responsible Use | InstaSaveMedia',
+    description:
+      'Learn about Instagram profile photo handling, current feature limitations on InstaSaveMedia, privacy considerations, and responsible downloading.',
+  },
+  'copyright-guide': {
+    title: 'Copyright & Responsible Downloading Guide | InstaSaveMedia',
+    description:
+      'Understand copyright ownership, creator permissions, fair use limits, redistribution rules, and DMCA takedown procedures for Instagram media.',
+  },
+  troubleshooting: {
+    title: 'Troubleshooting Guide – Fix Invalid Links & Download Errors | InstaSaveMedia',
+    description:
+      'Practical solutions for invalid Instagram URLs, private account restrictions, expired Stories, rate limits, and browser save issues on InstaSaveMedia.',
+  },
+  faq: {
+    title: 'Frequently Asked Questions (FAQ) | InstaSaveMedia',
+    description:
+      'Honest answers on how InstaSaveMedia works, supported formats, private content rules, passwordless safety, permissions, troubleshooting, and DMCA reporting.',
+  },
+  about: {
+    title: 'About InstaSaveMedia | Purpose, Tools & Responsible Use',
+    description:
+      'Learn about InstaSaveMedia, available public-media tools, our commitment to lawful use, independent third-party status, and support contact options.',
   },
   contact: {
     title: 'Contact Support | InstaSaveMedia',
@@ -57,7 +105,7 @@ const PAGE_META: Record<PageRoute, { title: string; description: string; robots?
   privacy: {
     title: 'Privacy Policy | InstaSaveMedia',
     description:
-      'Read the InstaSaveMedia Privacy Policy covering transient URL processing, browser localStorage, cookies, server logs, user rights, and ad disclosures.',
+      'Read the InstaSaveMedia Privacy Policy covering transient URL processing, browser localStorage, cookies, advertising scripts, server logs, and user rights.',
   },
   terms: {
     title: 'Terms & Conditions | InstaSaveMedia',
@@ -82,6 +130,14 @@ function resolvePageFromPathname(pathname: string): PageRoute {
   if (clean === '/instagram-reels-downloader') return 'reels-downloader';
   if (clean === '/instagram-video-downloader') return 'video-downloader';
   if (clean === '/instagram-photo-downloader') return 'photo-downloader';
+  if (clean === '/instagram-reels-guide') return 'reels-guide';
+  if (clean === '/instagram-photo-post-guide') return 'photo-post-guide';
+  if (clean === '/instagram-stories-guide') return 'stories-guide';
+  if (clean === '/instagram-highlights-guide') return 'highlights-guide';
+  if (clean === '/instagram-profile-photo-guide') return 'profile-photo-guide';
+  if (clean === '/copyright-guide') return 'copyright-guide';
+  if (clean === '/troubleshooting') return 'troubleshooting';
+  if (clean === '/faq') return 'faq';
   if (clean === '/about') return 'about';
   if (clean === '/contact') return 'contact';
   if (clean === '/privacy-policy' || clean === '/privacy') return 'privacy';

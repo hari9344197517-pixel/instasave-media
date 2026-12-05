@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 interface FaqItem {
@@ -8,49 +8,49 @@ interface FaqItem {
 }
 
 export const FaqSection: React.FC = () => {
-  const { t } = useApp();
+  const { t, navigateTo } = useApp();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs: FaqItem[] = [
     {
-      question: 'How do I use the Instagram Reels Downloader or Video Downloader on mobile?',
+      question: 'How does InstaSaveMedia work?',
       answer:
-        'To save an authorized public video or Reel on iPhone or Android: 1) Open Instagram and tap the Share icon on your video or Reel. 2) Tap "Copy Link". 3) Visit InstaSave Media in Safari or Chrome, choose Reels or Video, and paste the link. 4) Click Download, preview the stream, and save the MP4 file to your Files or Photos app.',
+        'Paste a publicly accessible Instagram Reel, feed post, video, or active Story URL into the input bar and click Download. InstaSaveMedia validates the link structure against security checks, looks up the publicly reachable media stream, displays a browser preview, and delivers authorized MP4, JPEG, or audio files directly to your device without saving files on our servers.',
     },
     {
-      question: 'Does InstaSave Media support Instagram Post Downloader and Photo carousel downloads?',
+      question: 'Which content types are supported and unsupported?',
       answer:
-        'Yes. Whether you need the Instagram Post Downloader for single feed uploads or the Instagram Photo Downloader for multi-image carousels, paste any owner-authorized public post URL into the Photo or Video tab to preview individual slides and save JPEG photos or MP4 clips.',
+        'Active tabs support public Videos (/p/ and /tv/), Reels (/reel/ and /reels/), current active Stories (/stories/), single Photos and multi-slide Carousels (/p/), and extracted Audio from public Reels. Private accounts, Close Friends Stories, Direct Messages, ongoing live streams, bulk profile scraping, dedicated Highlights batch archives, and standalone Profile Photo (DP) downloads are not supported.',
     },
     {
-      question: 'Is InstaSave Media free to use without creating an account?',
+      question: 'Does InstaSaveMedia require an Instagram password?',
       answer:
-        'Yes. InstaSave Media is a free browser-based utility that does not require registration, software installation, or Instagram login credentials. Standard rate limits apply to keep the service reliable and protected against automated abuse.',
+        'No. InstaSaveMedia never asks for your Instagram username, password, or session cookies, and does not require account registration.',
     },
     {
-      question: 'Can InstaSave Media download media from Private Instagram accounts?',
+      question: 'Can private Instagram content be downloaded?',
       answer:
-        'No. In strict compliance with platform security and user privacy, InstaSave Media does not scrape private profiles, bypass login walls, or access restricted media. Only publicly accessible posts, reels, and stories are processed.',
+        'No. In strict respect for user privacy and technical access controls, InstaSaveMedia cannot access private profiles, bypass login walls, or retrieve restricted content.',
     },
     {
-      question: 'Do downloaded Reels or videos include any added watermark?',
+      question: 'Why might a link not work or a download fail?',
       answer:
-        'No. InstaSave Media relays the original media stream made available by the public content delivery network without adding watermarks, logos, or overlays.',
+        'Common causes include Private account settings, a deleted or expired 24-hour Story, an unsupported link (like Highlights or /explore/), expired CDN media signatures, or rate limiting (60 requests per minute). Try opening the link in a logged-out browser window or visit our Troubleshooting Guide for detailed fixes.',
     },
     {
-      question: 'How does the Instagram Audio Downloader work?',
+      question: 'Can users download content created by others, and what permissions are required?',
       answer:
-        'When you enter an authorized public Instagram Reel or video URL under the Audio tab, InstaSave Media prepares the accompanying audio stream for browser preview and download. Only extract audio that you created or hold permission to use.',
+        'Only if you hold explicit authorization, a valid license, or a verified statutory exception under applicable law. Publicly visible Instagram posts remain protected by copyright—crediting a creator or adding a disclaimer does not replace permission from the rights holder.',
     },
     {
-      question: 'Where are downloaded files saved on my device?',
+      question: 'How is user privacy handled?',
       answer:
-        'On Windows and Mac browsers, files go to your default Downloads folder. On Android, media appears in your Downloads directory or Gallery. On iPhone and iPad, Safari saves files to your Files app (where photos and videos can also be moved to Photos).',
+        'Submitted links are handled transiently in memory during your request and omitted from application query logs. Your theme, language, cookie choices, and optional download history remain strictly in your own browser storage.',
     },
     {
-      question: 'Is downloading Instagram content legal?',
+      question: 'How can copyright owners report unauthorized use?',
       answer:
-        'Publicly visible Instagram posts, Reels, videos, photos, and audio remain protected by copyright. You should only download content that you originally created, own the rights to, or have explicit permission from the copyright holder to archive.',
+        'Rights holders can submit a removal request via our DMCA & Copyright Policy page (/dmca) or email dmca@instasavemedia.com with the exact Instagram URLs to have them blocked promptly.',
     },
   ];
 
@@ -106,6 +106,20 @@ export const FaqSection: React.FC = () => {
             </div>
           );
         })}
+      </div>
+
+      <div className="mt-8 text-center">
+        <a
+          href="/faq"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo('faq');
+          }}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-pink-400 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 hover:text-pink-600 dark:hover:text-pink-400 transition-colors shadow-xs"
+        >
+          <span>View Complete FAQ &amp; Documentation</span>
+          <ArrowRight className="w-4 h-4" />
+        </a>
       </div>
     </section>
   );
